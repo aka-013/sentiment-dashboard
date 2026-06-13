@@ -4,18 +4,17 @@ from datetime import datetime
 import sqlite3
 import os
 
-# Sayfa ayarları
 st.set_page_config(page_title="Sentiment Dashboard", layout="wide")
 st.title("📊 Amazon Alexa Sentiment Analysis Dashboard")
 
-# data klasörü oluştur
+
 os.makedirs("data", exist_ok=True)
 
-# Veritabanı bağlantısı
+
 conn = sqlite3.connect("data/sentiment.db")
 c = conn.cursor()
 
-# Tablo oluştur
+
 c.execute("""
 CREATE TABLE IF NOT EXISTS reviews (
     review TEXT,
@@ -26,7 +25,7 @@ CREATE TABLE IF NOT EXISTS reviews (
 """)
 conn.commit()
 
-# Sidebar
+
 st.sidebar.header("🔍 Yeni Yorum Analizi")
 user_input = st.sidebar.text_area("Yorumunuzu buraya yazın:")
 
